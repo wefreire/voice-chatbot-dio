@@ -1,0 +1,35 @@
+from openai import OpenAI
+from gtts import gTTS
+from dotenv import load_dotenv
+import os
+from playsound import playsound
+
+load_dotenv()
+
+client = OpenAI()
+
+while True:
+    pergunta = input("Você: ")
+
+    if pergunta.lower() == "sair":
+        break
+
+    resposta = client.chat.completions.create(
+        model="gpt-5-mini",
+        messages=[
+            {"role": "user", "content": pergunta}
+        ]
+    )
+
+    reply = resposta.choices[0].message.content
+    print("ChatGPT:", reply)
+
+    tts = gTTS(reply, lang='pt')
+    tts.save("resposta.mp3")
+    playsound("resposta.mp3")
+
+
+CTRL + X
+Y
+ENTER
+
